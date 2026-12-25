@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<title>الطول المحوري للعين والعدسات المصححة — بحث علمي</title>
+<meta name="description" content="كيف يؤثر تغيّر الطول المحوري للعين على موضع بؤرة الصورة بالنسبة إلى الشبكة، وما هي الصيغة الرياضية للبعد البؤري للعدسة المصححة المطلوبة لإعادة تجميع الصورة عليها؟">
+<style>@font-face{font-family:'Amiri';src:url('Amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('Amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('IBMPlexSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('IBMPlexSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+
+:root{
+  --bg:#0b0c0f; --panel:#12141a; --line:#252932; --ink:#e8e4dc; --dim:#98a0ad;
+  --amber:#e3a548; --copper:#b8603c; --r:3px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:'PlexAr',system-ui,sans-serif;
+  font-size:16px; line-height:1.85; padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  background-image:radial-gradient(120% 60% at 50% -10%, rgba(227,165,72,.10), transparent 60%);
+  background-repeat:no-repeat;
+}
+.paper{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:22px 22px;mask-image:linear-gradient(#000, transparent 70%)}
+.hero{position:relative;z-index:1;padding:34px 20px 6px}
+.kicker{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:12px;letter-spacing:.06em;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .subj{color:var(--amber)}
+h1.title{font-family:'Amiri',serif;font-weight:700;font-size:clamp(30px,9vw,44px);line-height:1.28;margin:26px 0 0;letter-spacing:-.01em}
+.question{font-size:14.5px;color:var(--dim);line-height:2;margin:14px 0 0;border-right:2px solid var(--copper);padding-right:12px}
+.facts{display:flex;gap:26px;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column;gap:2px}
+.facts dt{font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.facts dd{margin:0;font-size:14px;font-weight:600}
+.playAll{display:flex;align-items:center;gap:10px;width:100%;margin:24px 0 0;padding:15px 16px;
+  background:linear-gradient(180deg,rgba(227,165,72,.16),rgba(227,165,72,.06));
+  color:var(--ink);border:1px solid rgba(227,165,72,.45);border-radius:var(--r);
+  font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.playAll .ico{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--amber)}
+.playAll.on .ico{width:9px;height:14px;border:0;border-right:3px solid var(--amber);border-left:3px solid var(--amber)}
+.playAll .lbl{flex:1;text-align:right}
+.playAll .cnt{font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+.rule{display:flex;justify-content:space-between;margin:26px 0 0;height:14px;align-items:flex-end}
+.rule i{display:block;width:1px;height:6px;background:var(--line)}
+.rule i:nth-child(odd){height:12px;background:#333a46}
+
+.list{position:relative;z-index:1;padding:8px 20px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 15px 13px;transition:border-color .25s,background .25s}
+.card.on{border-color:rgba(227,165,72,.55);background:#151821}
+.cHead{display:flex;gap:13px;align-items:flex-start}
+.cNum{font-size:12px;color:var(--amber);letter-spacing:.1em;border:1px solid rgba(227,165,72,.35);
+  border-radius:2px;padding:3px 6px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.cMeta h2{font-family:'Amiri',serif;font-weight:700;font-size:20px;line-height:1.45;margin:0}
+.cStudent{margin:3px 0 0;font-size:12.5px;color:var(--dim)}
+.cPlay{display:flex;align-items:center;gap:11px;margin:14px 0 0}
+.mini{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;background:#1b1f28;
+  color:var(--amber);border:1px solid var(--line);border-radius:50%;cursor:pointer;padding:0}
+.mini svg{margin-right:1px}
+.card.on .mini{border-color:rgba(227,165,72,.6);background:rgba(227,165,72,.12)}
+.miniSeek{flex:1;height:3px;background:#20242d;border-radius:2px;overflow:hidden}
+.miniFill{height:100%;width:0;background:var(--amber);transition:width .2s linear}
+.miniTime{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:34px;text-align:left}
+.cText{margin:10px 0 0}
+.cText summary{font-size:12px;color:var(--dim);cursor:pointer;list-style:none;letter-spacing:.04em}
+.cText summary::-webkit-details-marker{display:none}
+.cText summary::before{content:'+ ';color:var(--amber)}
+.cText[open] summary::before{content:'− '}
+.cText p{margin:10px 0 0;font-size:14.5px;line-height:2.05;color:#cfd3da;border-top:1px solid var(--line);padding-top:12px}
+
+.foot{position:relative;z-index:1;padding:30px 20px 10px;color:#6d7683;font-size:11.5px;line-height:1.9}
+.foot p{margin:0}
+.foot .tiny{color:#4e5661;letter-spacing:.04em}
+
+.player{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(11,12,15,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+}
+
+.pTop{display:flex;align-items:baseline;gap:9px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.pNum{color:var(--amber);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.pTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:13px}
+.pTime{font-variant-numeric:tabular-nums;font-size:11px}
+.seek{height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek::before{content:'';flex:1;height:3px;border-radius:2px;background:#20242d}
+.seekFill{position:absolute;height:3px;background:var(--amber);border-radius:2px;width:0}
+.seek{position:relative}
+.seekFill{inset-inline-start:0;top:50%;transform:translateY(-50%)}
+.pBtns{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:4px}
+.pBtns button{background:none;border:0;color:var(--ink);padding:8px;cursor:pointer;display:grid;place-items:center;opacity:.85}
+.pBtns .tog{width:46px;height:46px;border-radius:50%;background:var(--amber);color:#141414;opacity:1}
+@media (min-width:620px){
+  .hero,.list,.foot{max-width:640px;margin-inline:auto}
+  .list{padding-inline:20px}
+  .player .pTop,.player .seek,.player .pBtns{max-width:640px;margin-inline:auto}
+}
+
+.soon{font-size:12.5px;color:#7c8794;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="kicker"><span class="school">السرو الثانوية بنين — إدارة السرو</span><span class="subj">مادة الفيزياء</span></div>
+  <h1 class="title">الطول المحوري للعين والعدسات المصححة</h1>
+  <p class="question">كيف يؤثر تغيّر الطول المحوري للعين على موضع بؤرة الصورة بالنسبة إلى الشبكة، وما هي الصيغة الرياضية للبعد البؤري للعدسة المصححة المطلوبة لإعادة تجميع الصورة عليها؟</p>
+  <dl class="facts">
+    <div><dt>المجموعة</dt><dd>مجموعة شباب المشروع — خمسة طلاب</dd></div>
+    <div><dt>الإشراف</dt><dd>أ. فاتن سلامة</dd></div>
+  </dl>
+  <button class="playAll" id="playAll" type="button">
+    <span class="ico" aria-hidden="true"></span>
+    <span class="lbl">اسمع البحث كامل</span>
+    <span class="cnt" id="playAllCnt">8 مقاطع</span>
+  </button>
+  <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main class="list" id="list"></main>
+
+<footer class="foot">
+  <p>السرو الثانوية بنين — إدارة السرو · مادة الفيزياء · نظام البكالوريا المصرية — الصف الثاني الثانوي</p>
+  <p class="tiny">مشروع البحث العلمي — مجموعة شباب المشروع — خمسة طلاب</p>
+</footer>
+
+<div class="player" id="player" aria-live="polite">
+  <div class="pTop">
+    <span class="pNum" id="pNum">00</span>
+    <span class="pTitle" id="pTitle">جاهز للتشغيل</span>
+    <span class="pTime" id="pTime">0:00 / 0:00</span>
+  </div>
+  <div class="seek" id="seek" role="slider" aria-label="موضع التشغيل" tabindex="0"><div class="seekFill" id="seekFill"></div></div>
+  <div class="pBtns">
+    <button type="button" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M20 6l-9 6 9 6z"/></svg></button>
+    <button type="button" id="tog" class="tog" aria-label="تشغيل"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path id="togPath" d="M8 5v14l11-7z"/></svg></button>
+    <button type="button" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v14M4 6l9 6-9 6z"/></svg></button>
+  </div>
+</div>
+
+<audio id="au" preload="none"></audio>
+
+<script>
+const DATA = {"sections": [{"n": "00", "title": "مقدمة", "student": "", "text": "مقدمة هذا بحث علمي في مادة الفيزياء، أعدّه خمسة طلاب من الصف الثاني الثانوي بمدرسة السرو الثانوية بنين، إدارة السرو، في نظام البكالوريا المصرية، تحت إشراف الأستاذة فاتن سلامة. عنوان البحث: الطول المحوري للعين والعدسات المصححة. ويجيب البحث عن سؤال واحد كبير: كيف يؤثر تغيّر الطول المحوري للعين على موضع بؤرة الصورة بالنسبة إلى الشبكية، وما هي الصيغة الرياضية للبعد البؤري للعدسة المصححة المطلوبة لإعادة تجميع الصورة عليها؟ وقد قسّمنا البحث على خمسة أجزاء، لكل طالب جزء وسؤال فرعي خاص به، فالأول عن الطول المحوري والقوة المصححة، والثاني عن حجم حدقة العين، والثالث عن طول النظر وقوة العدسة المجمعة، والرابع عن بعد الجسم والتكيف البصري، والخامس عن المسافة بين العدستين والقوة الفعالة. وكل طالب يحكي في قسمه كيف جمع مادته العلمية، وما راجعه مع معلمه، وما وصل إليه من نتائج، وما أنتجه في النهاية، وكيف عرض عمله على زملائه. ثم نختم بالتحليل العام للنتائج، وبالمصادر التي اعتمدنا عليها.", "src": "00.mp3"}, {"n": "01", "title": "الطول المحوري والقوة المصححة", "student": "عمرو خالد سلامه", "text": "الجزء الأول: الطول المحوري والقوة المصححة — عمرو خالد سلامه سؤالي في هذا الجزء هو: كيف يغيّر الطول المحوري للعين موضع بؤرة الصورة بالنسبة إلى الشبكية، وما القوة اللازمة للعدسة المصححة التي تعيد الصورة إلى الشبكية؟ اخترت هذا السؤال لأنه يجمع بين قياس على نموذج وحساب بالصيغة نفسها، فيصبح الرقم الذي نحصل عليه قابلا للمقارنة. بنيت مادتي العلمية على ثلاثة مصادر: فصل في كتاب الفيزياء المدرسي عن العدسات الرقيقة والصيغة التي تقول إن مقلوب البعد البؤري يساوي مقلوب بعد الجسم زائد مقلوب بعد الصورة، وشرح المعلم بأن مقلوب البعد البؤري بالمتر هو القوة بالديوبتر، وتجربة على منضدة بصرية فيها عدسة تمثل العين وحاجز أبيض يمثل الشبكية ومسطرة لقياس المسافة بينهما. صوّبت العدسة إلى جسم بعيد، ونافذة الفصل، وحرّكت الحاجز حتى ظهرت الصورة حادة، فقرأت المسافة أربعة وعشرين ملليمترا، وهذه هي قيمة الطول المحوري في العين السليمة في نموذجي. ثم أعدت التجربة، وأنا أزيح الحاجز إلى ثلاثة وعشرين ملليمترا ثم خمسة وعشرين ثم ستة وعشرين، وسجلت في كل مرة أن الصورة لم تعد حادة، وأنها تقع قبل الحاجز أو بعده. ثم استخدمت الصيغة لحساب القوة، فتصير القوة واحدًا على الطول المحوري بالمتر، وبذلك كان طول محوري مقداره ثلاثة وعشرون ملليمترا يحتاج إلى واحد فاصلة واحد وثمانين ديوبتر، وطول مقداره خمسة وعشرون ملليمترا يحتاج إلى واحد فاصلة سبعة وستين ديوبتر، أي أن كل ملليمتر يزيد على أربعة وعشرين يطلب نحو واحد فاصلة سبعة من الديوبتر في الاتجاه السالب. وخرجت بثلاث نتائج: أن موضع الصورة يتحدد بالطول المحوري، وأن القوة المصححة تتناسب عكسيًا مع هذا الطول، وأن الإشارة السالبة تعني عدسة مفرقة والإشارة الموجبة تعني عدسة مجمعة. وختمت بأن العين الحقيقية ليست عدسة رقيقة، فمعامل انكسار السائل الزجاجي نحو واحد فاصلة ثلاثة ثلاثة ستة، وقوتها الكلية نحو ستين ديوبتر، وهذا يفسر لماذا يعيد الطبيب الحساب دائمًا ولا يكتفي بالرقم النظري.", "src": "01.mp3"}, {"n": "02", "title": "حجم حدقة العين (قطر الفتحة وعرض التغبيش)", "student": "يوسف محمد بدويه", "text": "الجزء الثاني: حجم حدقة العين — يوسف محمد بدويه سؤالي هنا هو: كيف يؤثر قطر حدقة العين على مقدار التغبيش الذي يحدث عندما لا تقع الصورة على الشبكية؟ اخترت هذا السؤال لأنه يمس جزءًا واحدًا فقط من العين، وهو الجزء الذي تستطيع العين تغييره بسرعة، ويفسر لنا لماذا لا نرى بوضوح في بعض الأوقات. بدأت من فصل في كتاب الفيزياء عن تكوّن الصورة في العدسة، ثم من شرح المعلم بأن النقطة التي تخرج عن المستوى الصحيح تصير قرصًا لا نقطة، ثم بنيت تجربة على المنضدة البصرية: صنعت نموذجًا للعين من عدسة مجمعة، وحاجز أبيض يمثل الشبكية، وأمام العدسة حجاب أسود فيه ثقوب بأقطار مختلفة: اثنان وستة وثمانية ملليمترات. جعلت الجسم بعيدًا، وضبطت الحاجز على أربعة وعشرين ملليمترا حتى ظهرت الصورة حادة، ثم أزحت الحاجز مسافة معروفة، وأحدثت تغبيشًا مقصودًا مقداره خمسة من عشرة ملليمتر في المرة الأولى، ونصف ملليمتر في المرة الثانية، وفي كل مرة قست عرض قرص التغبيش على الحاجز بمسطرة دقيقة، وكررت القياس مع كل ثقب من الثقوب الثلاثة. وكتبت الصيغة التي تربط هذه الكميات: عرض التغبيش يساوي قطر الفتحة مضروبًا في مقدار الإزاحة ومقسومًا على بعد الصورة. ووجدت أن عرض التغبيش يتناسب طرديًا مع قطر الحدقة، فكان عند إزاحة نصف ملليمتر: واحد فاصلة سبعة من المئة من الملليمتر مع ثقب مقداره اثنان، وأربعة وثلاثين من الألف مع ثقب مقداره أربعة، وخمسين من الألف مع ثقب مقداره ستة، أي أن مضاعفة قطر الفتحة تضاعف التغبيش. والنتيجة الثانية أن عرض التغبيش يتناسب طرديًا مع مقدار الإزاحة أيضًا. والنتيجة الثالثة أن الحدقة الصغيرة تحسّن الوضوح لأنها تقلل عرض التغبيش، لكنها تقلل كمية الضوء الداخلة، فتضعف الرؤية في الإضاءة الضعيفة، ولهذا تتسع الحدقة في الظلام وتضيق في النور. ومن هذه النتائج خرجت بحكم عملي: التغبيش ليس عيبًا في العدسة وحدها، بل هو حاصل ضرب عاملين: مقدار خروج الصورة عن الشبكية، وقطر الفتحة الذي يدخل منه الضوء.", "src": "02.mp3"}, {"n": "03", "title": "طول النظر وقوة العدسة المجمعة", "student": "يوسف حسني نجا", "text": "الجزء الثالث: طول النظر وقوة العدسة المجمعة — يوسف حسني نجا سؤالي في هذا الجزء: عندما تكون العين أقصر من اللازم، أين تقع الصورة، وما قوة العدسة المجمعة التي تعيدها إلى الشبكية؟ اخترت سؤال النظر القريب لأن كثيرًا ما يُفهم خطأً على أنه قدرة على رؤية البعيد، وهو في الحقيقة عكس ذلك. بدأت من الصيغة نفسها، من تعريف الديوبتر بأنه مقلوب البعد البؤري بالمتر، ثم أخذت القيم من تجربة النموذج البصري: عدسة تمثل العين، وحاجز يمثل الشبكية، وجسم بعيد جدًا في طرف المنضدة. في العين السليمة يقع الحاجز على أربعة وعشرين ملليمترا فتظهر الصورة حادة عليه، وحين أزحت الحاجز إلى ثلاثة وعشرين ملليمترا، أي أن العين أقصر، ظهرت الصورة خلف الحاجز، ولم أستطع رؤيتها عليه إلا إذا قرّبت الجسم من العدسة، وسجلت هذه الملاحظة لأنها الفرق العملي بين طول النظر وقصره. ثم حسبت ما تحتاجه العين القصيرة: مقلوب ثلاثة وعشرين من الألف يساوي ثلاثة وأربعين فاصلة ثمانية وأربعين ديوبتر، والعين السليمة قوتها واحد وأربعون فاصلة سبعة وستين ديوبتر، فالفرق واحد فاصلة واحد وثمانين ديوبتر، وهو التصحيح الموجب الذي تحتاجه هذه العين. ثم طبقته على حالة القراءة: الجسم على خمسة وعشرين سنتيمترا يحتاج قوة أربعة ديوبتر، فيصير المطلوب خمسة وأربعين فاصلة ثمانية وأربعين ديوبتر، وهذا يعني أن العين القصيرة تحتاج جهدًا أكبر من المعتاد عند القراءة القريبة. ثم قارنت بين طولين: ثلاثة وعشرون وثلاثة وعشرون ونصف، فوجدت أن الفرق بينهما نحو تسعة من المئة من الديوبتر، وهو ما يجعل قياس الطبيب يفرق بين نظارتين متقاربتين. وخرجت بثلاث نتائج: أن الصورة تقع خلف الشبكية في العين الأقصر، وأن القوة المصححة تزيد كلما نقص الطول المحوري، وأن طول النظر يستهلك مخزون التكيف ويترك صاحبه يشكو من الصداع أكثر مما يشكو من عدم الرؤية.", "src": "03.mp3"}, {"n": "04", "title": "بعد الجسم والتكيف البصري", "student": "زياد محمد عبيد", "text": "الجزء الرابع: بعد الجسم والتكيف البصري — زياد محمد عبيد سؤالي في هذا الجزء: كيف تحافظ العين على صورة حادة على شبكيتها وهي تنتقل من جسم بعيد إلى كتاب على بعد خمسة وعشرين سنتيمترا، مع أن المسافة بين العدسة والشبكية لا تتغير؟ اخترت هذا السؤال لأنه يفسر عملًا نقوم به كل يوم دون أن نلاحظه. المسافة في العين ثابتة تقريبًا، لأن الطول المحوري لا يتغير في أثناء النظر، فإذا كان ثابتًا فلا بد أن يتغير البعد البؤري، وهذا هو التكيف البصري، وقد اعتمدت في هذا على صيغة العدسة الرقيقة: مقلوب البعد البؤري يساوي مقلوب بعد الجسم زائد مقلوب بعد الصورة. وبنيت تجربة على المنضدة البصرية: عدسة مجمعة، وحاجز ثابت على أربعة وعشرين ملليمترا، وأجسام على أبعاد متغيرة جدًا: متر واحد، ثم نصف متر، ثم ربع متر، ثم خمسة وعشرين سنتيمترا، وفي كل حالة كنت أحرك العدسة أو أغير بعدها البؤري حتى تعود الصورة حادة على الحاجز الثابت. سجلت في كل مرة البعد البؤري المطلوب، ثم حولته إلى قوة بالديوبتر، لأن الديوبتر هو ما تقيس به العين عملها لا الملليمترات. واستعنت بمصدرين مكتوبين: فصل في كتاب الفيزياء عن تطبيقات العدسات، وفقرة في كتاب علم وظائف الأعضاء عن عضلة العين العدسية. احتجت إلى الثاني لأن المنضدة لا تعرف شيئًا عن العضلة. وأضفت عمودًا ثالثًا في الجدول للقوة بالديوبتر، لأن الأرقام حين تصير قوى يمكن مقارنتها بمخزون العين. ثم طبقت الحساب على القراءة: جسم على خمسة وعشرين سنتيمترا مع بعد صورة ثابت مقداره أربعة وعشرين ملليمترا يعطي قوة خمسة وأربعين فاصلة سبعة وستين ديوبتر، أي أن العين تنتقل من واحد وأربعين فاصلة سبعة وستين إلى خمسة وأربعين فاصلة سبعة وستين، والفرق أربعة ديوبترات، وهو مقدار التكيف المطلوب للقراءة. وخرجت بثلاث نتائج: أن الجسم كلما اقترب زادت القوة المطلوبة، وأن مقدار التكيف بين البعيد والقريب يساوي أربعة ديوبترات، وأن هذا المخزون صغير إذا قيس بمخزون شاب في الثامنة عشرة، لكنه يكفي للقراءة المعتادة، وحين ينقص هذا المخزون يقترب الكتاب من العين حتى لا يبقى منه شيء.", "src": "04.mp3"}, {"n": "05", "title": "المسافة بين العدستين والقوة الفعالة", "student": "ادم محمد الطيبي", "text": "الجزء الخامس: المسافة بين العدستين والقوة الفعالة — ادم محمد الطيبي سؤالي في هذا الجزء: لماذا تتغير القوة الفعالة لنظام من عدستين بتغير المسافة بينهما، وما أثر ذلك في النظارة التي نلبسها؟ اخترت هذا السؤال لأن العين نفسها ليست عدسة واحدة، ولأن النظارة تعمل من مكان بعيد عن العين. في نموذجي مبسّط عدستان: القرنية في المقدمة، والعدسة البلورية خلفها، الأولى قوتها نحو اثنين وأربعين ديوبتر والثانية نحو ثمانية عشر ديوبتر، ومجموعهما لو كانا ملتصقين ستين ديوبتر، لكنهما غير ملتصقين، والمسافة بينهما في العين نحو خمسة ملليمترات. وهذه الحقيقة تقود إلى صيغة نظام مكوّن من عدستين متباعدتين: القوة الفعالة تساوي قوة الأولى زائد قوة الثانية ناقص قوة الأولى مضروبة في قوة الثانية مضروبة في المسافة، بشرط أن تكون المسافة بالمتر. وبنيت تجربة على المنضدة البصرية: عدستان مجمعتان، وحاجز، ومسطرة، قست موضع الصورة عندما كانت العدستان متلاصقتين، ثم أعدت القياس وأنا أبعدهما أربعة، ثم خمسة، ثم ستة ملليمترات، وسجلت في كل مرة القوة الفعالة المحسوبة في موضع الصورة. وأضفت مصدرًا ثالثًا: بطاقة نظارة فيها قوة العدسة وإشارتها، ثم سألت المعلم عن المسافة بين النظارة والعين، فقال إنها نحو اثني عشر ملليمترا، وهذه المسافة هي التي جعلت الجزء يتصل بالحياة لا بالنموذج وحده. وخرجت بثلاث نتائج: أن القوة الفعالة تقل كلما زادت المسافة بين العدستين، فمن ستة وخمسين فاصلة ثمانية وتسعة وتسعين ديوبتر عند خمسة ملليمترات إلى ستة وخمسين فاصلة اثنين وعشرين عند ستة، إلى خمسة وخمسين فاصلة ستة وأربعين عند أربعة، أي أن كل ملليمتر إضافي ينقص نحو ستة وسبعين من المئة من الديوبتر؛ وأن القوة الفعالة ليست مجموع القوتين، بل مجموعها مطروحًا منه حد يعتمد على المسافة، وهذا الحد صغير عندما تكون القوتان صغيرتين ويكبر عندما تكون إحداهما كبيرة؛ وأن موضع العدسة المصححة يغير قوتها المؤثرة، فالعين تعطي قوة مختلفة عما تعطيه لو لصقت بالقرنية، ولهذا تختلف قوة العدسات اللاصقة عن قوة النظارة لنفس العين.", "src": "05.mp3"}, {"n": "06", "title": "التحليل والنتائج", "student": "", "text": "التحليل العام والنتائج بعد أن استمعنا إلى الأجزاء الخمسة، نجمع الخيوط في نتيجة واحدة. العين نظام بصري قصير، طوله المحوري نحو أربعة وعشرين ملليمترا، ومهمته أن يجمع الأشعة في نقطة واحدة على الشبكية. فإذا تغير هذا الطول، أو تغيرت القوة، أو تغير بعد الجسم، خرجت النقطة عن الشبكية فصار مكانها قرص له عرض، وهذا العرض هو التغبيش. وقد اتفقت الأجزاء على قانون واحد: الصورة تتبع الصيغة التي تربط البعد البؤري ببعد الجسم وبعد الصورة، وعلى قانون ثان: القوة بالديوبتر هي مقلوب البعد البؤري بالمتر. ومن هنا جاءت النتائج المتقاربة: العين الأطول من اللازم تحتاج عدسة مفرقة سالبة، والعين الأقصر تحتاج عدسة مجمعة موجبة، والحدقة الصغيرة تقلل التغبيش لكنها تقلل الضوء، والجسم القريب يطلب قوة أكبر بمقدار التكيف، والعدسة البعيدة عن العين تعمل بقوة أقل من قوتها المكتوبة. وخرج البحث بحكم عملي: قوة النظارة ليست رقمًا مطلقًا، بل رقم مرتبط بموضعها وبالعين التي تلبسها، ولهذا يعيد الطبيب القياس كلما تغير شكل النظارة أو بعدها عن العين. وأهم ما تعلمناه أن المسألة ليست حفظ صيغة، بل فهم أن العين نموذج هندسي يمكن قياسه وحسابه، وأن كل رقم في الجدول له معنى في العين الحقيقية.", "src": "06.mp3"}, {"n": "07", "title": "المصادر", "student": "", "text": "المصادر اعتمد البحث على المصادر التي ذكرها أصحاب الأجزاء، وهي كما جاءت في النص: كتاب الفيزياء المدرسي، وفيه فصل عن العدسات الرقيقة والصيغة التي تربط البعد البؤري ببعد الجسم وبعد الصورة، وفصل عن تطبيقات العدسات؛ وشرح المعلم في الفصل، ومنه تعريف الديوبتر بأنه مقلوب البعد البؤري بالمتر؛ والتجربة على المنضدة البصرية بأدواتها: عدسة مجمعة تمثل العين، وحاجز أبيض يمثل الشبكية، ومسطرة لقياس المسافات، وحجاب أسود فيه ثقوب بأقطار مختلفة؛ وكتاب علم وظائف الأعضاء، وفيه فقرة عن عضلة العين العدسية؛ وجدول قياسات النظارات عند طبيب العيون؛ وبطاقة نظارة فيها قوة العدسة وإشارتها. ونؤكد أن الأرقام الواردة في الأجزاء أرقام قياسات أجريناها بأنفسنا على النموذج، وأن الفرق بين النموذج والعين الحقيقية مذكور صريحًا في كل جزء.", "src": "07.mp3"}]};
+const AU = document.getElementById('au');
+const el = (s,r=document)=>r.querySelector(s);
+const fmt = t => { if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); };
+
+/* build cards */
+const list = el('#list');
+DATA.sections.forEach((sec, i) => {
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.id = 'sec-'+sec.n;
+  card.innerHTML = `
+    <div class="cHead">
+      <span class="cNum">${sec.n}</span>
+      <div class="cMeta">
+        <h2>${sec.title}</h2>
+        ${sec.student ? `<p class="cStudent">${sec.student}</p>` : ''}
+      </div>
+    </div>
+    <div class="cPlay">
+      ${sec.src ? `<button class="mini" type="button" aria-label="تشغيل ${sec.title}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path class="mp" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="miniSeek"><div class="miniFill"></div></div>
+      <span class="miniTime">0:00</span>` : `<span class="soon">المقطع نصي — من غير تسجيل صوتي</span>`}
+    </div>
+    <details class="cText"><summary>نص المقطع</summary><p>${sec.text}</p></details>`;
+  const btn = el('.mini', card);
+  if (btn) btn.addEventListener('click', () => { if(state.i === i) toggle(); else play(i); });
+  list.appendChild(card);
+});
+
+const cards = [...document.querySelectorAll('.card')];
+const state = { i: -1, full: false };
+const PLAY = DATA.sections.map((s,i) => s.src ? i : -1).filter(i => i >= 0);
+const nextPlayable = from => { for(let k=from;k<DATA.sections.length;k++) if(DATA.sections[k].src) return k; return -1; };
+const prevPlayable = from => { for(let k=from;k>=0;k--) if(DATA.sections[k].src) return k; return -1; };
+
+function paint() {
+  cards.forEach((c, k) => {
+    c.classList.toggle('on', k === state.i);
+    const p = el('.mp', c);
+    p.setAttribute('d', (k === state.i && !AU.paused) ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
+  });
+  el('#togPath').setAttribute('d', AU.paused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z');
+  el('#player').classList.toggle('live', state.i > -1);
+  el('.playAll').classList.toggle('on', state.full && !AU.paused);
+}
+
+function play(i, full=false) {
+  if(!DATA.sections[i] || !DATA.sections[i].src) i = nextPlayable(i);
+  if(i < 0) return;
+  const sec = DATA.sections[i];
+  state.i = i; state.full = full;
+  AU.src = sec.src;
+  AU.play().catch(()=>{});
+  el('#pNum').textContent = sec.n;
+  el('#pTitle').textContent = sec.title + (sec.student ? ' — ' + sec.student : '');
+  el('.playAll .lbl').textContent = (full && i === 0) ? 'بيشتغل البحث كامل' : 'اسمع البحث كامل';
+  paint();
+}
+function toggle(){ if(state.i < 0) return play(PLAY[0], true); AU.paused ? AU.play().catch(()=>{}) : AU.pause(); }
+function step(d){ const n = d > 0 ? nextPlayable(state.i + 1) : prevPlayable(state.i - 1); if(n < 0){ AU.pause(); return; } play(n, state.full); }
+
+el('#playAll').addEventListener('click', () => { if(state.full && !AU.paused){ AU.pause(); } else { play(PLAY[0], true); } });
+el('#tog').addEventListener('click', toggle);
+el('#prev').addEventListener('click', () => step(-1));
+el('#next').addEventListener('click', () => step(1));
+
+AU.addEventListener('play', paint); AU.addEventListener('pause', paint);
+AU.addEventListener('loadedmetadata', () => { el('#pTime').textContent = '0:00 / ' + fmt(AU.duration); });
+AU.addEventListener('timeupdate', () => {
+  const pct = AU.duration ? (AU.currentTime/AU.duration*100) : 0;
+  el('#seekFill').style.width = pct + '%';
+  el('#pTime').textContent = fmt(AU.currentTime) + ' / ' + fmt(AU.duration);
+  const c = cards[state.i]; if(c){ el('.miniFill', c).style.width = pct + '%'; el('.miniTime', c).textContent = fmt(AU.currentTime); }
+});
+AU.addEventListener('ended', () => {
+  const nx = state.full ? nextPlayable(state.i + 1) : -1;
+  if(nx >= 0){ play(nx, true); }
+  else { state.full = false; el('.playAll .lbl').textContent = 'اسمع البحث كامل'; paint(); }
+});
+el('#seek').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const pos = Math.min(1, Math.max(0, 1 - x));
+  if(AU.duration) AU.currentTime = pos * AU.duration;
+});
+paint();
+</script>
+</body>
+</html>
